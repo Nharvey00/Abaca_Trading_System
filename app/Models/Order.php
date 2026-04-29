@@ -19,12 +19,10 @@ class Order extends Model
         'total_amount',
         'status',
     ];
-/*
     public function customer()
     {
         return $this->belongsTo(Customer::class, 'customer_id', 'customer_id');
     }
-*/
     public function employee()
     {
         return $this->belongsTo(Employee::class, 'employee_id', 'employee_id');

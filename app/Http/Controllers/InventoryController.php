@@ -1,12 +1,13 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Inventory;
 use Illuminate\Http\Request;
 
 class InventoryController extends Controller
 {
-     public function index()
+    public function index()
     {
         $inventories = Inventory::all();
         return view('inventory.index', compact('inventories'));
@@ -20,13 +21,17 @@ class InventoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'abaca_type'       => 'required|string|max:100',
-            'current_stock_kg' => 'required|numeric|min:0',
+            'abaca_type' => 'required|string|max:100|unique:inventory,abaca_type',
         ]);
 
-        Inventory::create($request->all());
+        Inventory::create([
+            'abaca_type'       => $request->abaca_type,
+            'current_stock_kg' => 0.00,
+            'last_updated'     => now(),
+        ]);
+
         return redirect()->route('inventory.index')
-                         ->with('success', 'Inventory record added successfully.');
+                         ->with('success', 'Abaca type added successfully.');
     }
 
     public function edit(Inventory $inventory)
@@ -35,20 +40,21 @@ class InventoryController extends Controller
     }
 
     public function update(Request $request, Inventory $inventory)
-{
-    $request->validate([
-        'abaca_type' => 'required|string|max:100',
-    ]);
+    {
+        $request->validate([
+            'abaca_type' => 'required|string|max:100|unique:inventory,abaca_type,' . $inventory->inventory_id . ',inventory_id',
+        ]);
 
-    $inventory->update($request->only('abaca_type'));
-    return redirect()->route('inventory.index')
-                     ->with('success', 'Inventory record updated successfully.');
-}
+        $inventory->update(['abaca_type' => $request->abaca_type]);
+
+        return redirect()->route('inventory.index')
+                         ->with('success', 'Abaca type updated successfully.');
+    }
 
     public function destroy(Inventory $inventory)
     {
         $inventory->delete();
         return redirect()->route('inventory.index')
-                         ->with('success', 'Inventory record deleted successfully.');
+                         ->with('success', 'Abaca type deleted successfully.');
     }
 }

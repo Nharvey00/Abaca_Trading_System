@@ -10,14 +10,15 @@ class StockIn extends Model
     protected $table = 'stock_in';
 
     protected $fillable = [
-        'order_id',
-        'supplier_id',
-        'inventory_id',
-        'employee_id',
-        'quantity_kg',
-        'cost_per_kg',
-        'date_received',
-    ];
+    'order_id',
+    'supplier_id',
+    'inventory_id',
+    'employee_id',
+    'quantity_kg',
+    'cost_per_kg',
+    'date_received',
+    'status',
+];
 
     public function order()
     {

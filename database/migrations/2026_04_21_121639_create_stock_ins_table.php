@@ -20,9 +20,9 @@ return new class extends Migration
         $table->decimal('quantity_kg', 10, 2);
         $table->decimal('cost_per_kg', 10, 2);
         $table->date('date_received');
+        $table->enum('status', ['Pending', 'Received'])->default('Pending');
         $table->timestamps();
 
-        // Ensure these references match the Primary Key names in the parent tables exactly
         $table->foreign('order_id')->references('order_id')->on('orders')->onDelete('cascade');
         $table->foreign('supplier_id')->references('supplier_id')->on('suppliers')->onDelete('cascade');
         $table->foreign('inventory_id')->references('inventory_id')->on('inventory')->onDelete('cascade');

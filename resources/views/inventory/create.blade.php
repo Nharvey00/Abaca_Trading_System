@@ -1,25 +1,41 @@
 @extends('dashboard')
+@section('title', 'Add Abaca Type')
 
 @section('content')
-<h2>Add Inventory</h2>
-<form action="{{ route('inventory.store') }}" method="POST">
-    @csrf
-    <div class="mb-3">
-        <label>Abaca Type</label>
-        <select name="abaca_type" class="form-control" required>
-            <option value="">-- Select Type --</option>
-            <option value="S1">S1</option>
-            <option value="S2">S2</option>
-            <option value="S3">S3</option>
-            <option value="Residual">Residual</option>
-        </select>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1" style="color:#1b4332;">Add Abaca Type</h4>
+        <div class="text-muted" style="font-size:0.85rem;">Add a new abaca grade to inventory</div>
     </div>
-    <div class="mb-3">
-        <label>Current Stock (kg)</label>
-        <input type="number" step="0.01" name="current_stock_kg" 
-               class="form-control" value="0" required>
-    </div>
-    <a href="{{ route('inventory.index') }}" class="btn btn-secondary">Cancel</a>
-    <button type="submit" class="btn btn-success">Save</button>
-</form>
+    <a href="{{ route('inventory.index') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Back
+    </a>
+</div>
+
+<div class="card-box" style="max-width:500px;">
+    <form action="{{ route('inventory.store') }}" method="POST">
+        @csrf
+        <div class="section-divider">Abaca Type Details</div>
+        <div class="mb-4">
+            <label class="form-label">Abaca Type / Grade</label>
+            <input type="text" name="abaca_type" class="form-control
+                   @error('abaca_type') is-invalid @enderror"
+                   value="{{ old('abaca_type') }}"
+                   placeholder="e.g. S1, S2, S3, Residual"
+                   required>
+            @error('abaca_type')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+            <small class="text-muted">
+                Stock starts at 0.00 kg and is updated automatically by the system.
+            </small>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn-primary-custom">
+                <i class="bi bi-check-lg me-1"></i> Save
+            </button>
+            <a href="{{ route('inventory.index') }}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
 @endsection
