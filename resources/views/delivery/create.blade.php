@@ -1,27 +1,27 @@
 @extends('dashboard')
-@section('title', 'Add Delivery')
+@section('title', 'New Delivery')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h4 class="fw-bold mb-1" style="color:#1b4332;">Add Delivery</h4>
-        <div class="text-muted" style="font-size:0.85rem;">Record a delivery to the buyer</div>
+<div class="page-header">
+    <div class="page-header-left">
+        <h1>New Delivery</h1>
+        <p>Dispatch an order to the buyer</p>
     </div>
-    <a href="{{ route('order.index') }}" class="btn btn-outline-secondary btn-sm">
-        <i class="bi bi-arrow-left me-1"></i> Back to Orders
+    <a href="{{ route('delivery.index') }}" class="btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back
     </a>
 </div>
 
-<div class="row g-3">
+<div class="row g-4">
     <div class="col-md-7">
-        <div class="card-box">
+        <div class="card card-body-pad">
             <form action="{{ route('delivery.store') }}" method="POST">
                 @csrf
 
-                <div class="section-divider">Delivery Details</div>
+                <div class="form-section-title">Delivery Details</div>
 
                 <div class="mb-3">
-                    <label class="form-label">Order</label>
+                    <label class="form-label">Order to Deliver</label>
                     <select name="order_id" class="form-select" required>
                         <option value="">-- Select Order --</option>
                         @foreach($orders as $order)
@@ -34,68 +34,64 @@
                             </option>
                         @endforeach
                     </select>
-                    <small class="text-muted">Only Stocked orders are shown.</small>
+                    <div class="form-hint">Only Stocked orders are shown.</div>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Employee</label>
+                    <label class="form-label">Handled By</label>
                     <select name="employee_id" class="form-select" required>
                         <option value="">-- Select Employee --</option>
                         @foreach($employees as $employee)
                             <option value="{{ $employee->employee_id }}">
                                 {{ $employee->first_name }} {{ $employee->last_name }}
+                                — {{ $employee->role }}
                             </option>
                         @endforeach
                     </select>
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label class="form-label">Delivery Date</label>
                     <input type="date" name="delivery_date"
                            class="form-control" value="{{ date('Y-m-d') }}" required>
                 </div>
 
-                <div class="mb-4">
-                    <label class="form-label">Status</label>
-                    <select name="status" class="form-select" required>
-                        <option value="Pending">Pending</option>
-                        <option value="Dispatched">Dispatched</option>
-                        <option value="Delivered">Delivered</option>
-                    </select>
-                    <small class="text-muted">
-                        Setting status to <strong>Delivered</strong> will automatically
-                        deduct stock from inventory.
-                    </small>
+                <div class="alert-strip info mb-4">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <span>
+                        Delivery will be set to <strong>Dispatched</strong> automatically.
+                        Mark as Delivered from the deliveries list once it arrives.
+                    </span>
                 </div>
 
                 <div class="d-flex gap-2">
-                    <button type="submit" class="btn-primary-custom">
-                        <i class="bi bi-check-lg me-1"></i> Save Delivery
+                    <button type="submit" class="btn-primary">
+                        <i class="bi bi-truck"></i> Dispatch Delivery
                     </button>
-                    <a href="{{ route('order.index') }}" class="btn btn-outline-secondary">Cancel</a>
+                    <a href="{{ route('delivery.index') }}" class="btn-secondary">Cancel</a>
                 </div>
             </form>
         </div>
     </div>
 
     <div class="col-md-5">
-        <div class="card-box">
-            <div class="card-box-title">How Delivery Works</div>
-            <div class="alert-item info mb-2">
-                <i class="bi bi-info-circle-fill"></i>
-                <span>Select the order you want to deliver to the buyer.</span>
+        <div class="info-panel">
+            <div class="info-panel-title">Delivery Flow</div>
+            <div class="info-row">
+                <span class="label">Step 1</span>
+                <span class="value">Select order and dispatch</span>
             </div>
-            <div class="alert-item info mb-2">
-                <i class="bi bi-info-circle-fill"></i>
-                <span>Only orders with status <strong>Stocked</strong> can be delivered.</span>
+            <div class="info-row">
+                <span class="label">Status</span>
+                <span class="value">Dispatched (auto)</span>
             </div>
-            <div class="alert-item warning mb-2">
-                <i class="bi bi-exclamation-triangle-fill"></i>
-                <span>Once status is set to <strong>Delivered</strong>, inventory is automatically deducted.</span>
+            <div class="info-row">
+                <span class="label">Step 2</span>
+                <span class="value">Mark as Delivered when received</span>
             </div>
-            <div class="alert-item info">
-                <i class="bi bi-info-circle-fill"></i>
-                <span>After delivery, the order status updates to <strong>Delivered</strong>.</span>
+            <div class="info-row">
+                <span class="label">Step 3</span>
+                <span class="value">Finish order and record payment</span>
             </div>
         </div>
     </div>

@@ -32,7 +32,6 @@ class Order extends Model
     {
         return $this->hasMany(StockIn::class, 'order_id', 'order_id');
     }
-/*
     public function delivery()
     {
         return $this->hasOne(Delivery::class, 'order_id', 'order_id');
@@ -42,5 +41,4 @@ class Order extends Model
     {
         return $this->hasOne(Payment::class, 'order_id', 'order_id');
     }
-        */
 }

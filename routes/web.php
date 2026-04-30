@@ -42,6 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('payment', PaymentController::class);
     Route::resource('expense', ExpenseController::class);
     Route::post('stock_in/{stockIn}/receive', [StockInController::class, 'receive'])->name('stock_in.receive');
+    Route::post('delivery/{delivery}/finish', [DeliveryController::class, 'finish'])->name('delivery.finish');
 });
 
 require __DIR__.'/auth.php';

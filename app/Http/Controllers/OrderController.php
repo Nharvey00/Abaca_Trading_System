@@ -11,7 +11,7 @@ class OrderController extends Controller
 {
     public function index()
     {
-        $orders = Order::with(['customer', 'employee'])->get();
+        $orders = Order::with(['customer', 'employee', 'stockIns'])->get();
         return view('order.index', compact('orders'));
     }
 
